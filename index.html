@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 4rem);
+  margin-bottom: 15px;
+  animation: pulse 2s infinite;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  opacity: .95;
+  margin-bottom: 30px;
+}
+
+button {
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  background: white;
+  color: #ff4f81;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#surprise {
+  display: none;
+  margin-top: 30px;
+  animation: appear 1s ease;
+}
+
+.message {
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+.big-heart {
+  font-size: 5rem;
+  margin: 15px;
+  animation: heartbeat 1.2s infinite;
+}
+
+.signature {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.heart {
+  position: fixed;
+  bottom: -50px;
+  font-size: 25px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.05); }
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Hey Beautiful ❤️</h1>
+
+  <p class="subtitle">
+    I made something tiny... but it's just for you.
+  </p>
+
+  <button onclick="showSurprise()">
+    ✨ Open Your Surprise ✨
+  </button>
+
+  <div id="surprise">
+    <div class="big-heart">❤️</div>
+
+    <p class="message">
+      You know what my favorite notification is?<br>
+      <b>Your name popping up on my phone. 🥹</b>
+      <br><br>
+      I don't need a special day to tell you this...
+      <br>
+      I'm really lucky to have you in my life.
+      <br><br>
+      Thank you for being you. 💕
+      <br>
+      And yes... you're stuck with me. 😌❤️
+    </p>
+
+    <p class="signature">
+      — Your idiot who loves you ❤️
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 80);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const hearts = ["❤️","💖","💕","💗","💓","💘","💝"];
+  heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 30) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
